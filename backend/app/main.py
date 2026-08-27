@@ -52,3 +52,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+from app.database import engine
+
+
+def main():
+    connection = engine.connect()
+
+    print("Database connected!")
+
+    connection.close()
+
+
+if __name__ == "__main__":
+    main()
