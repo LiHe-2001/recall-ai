@@ -3,6 +3,8 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from app.models.content import ContentAnalysis
+
 
 load_dotenv()
 
@@ -11,24 +13,24 @@ client = OpenAI(
 )
 
 
-def summarize_content(content: str) -> str:
-    response = client.responses.create(
+def summarize_content(content: str) -> ContentAnalysis:
+    response = client.responses.parse(
         model="gpt-5-mini",
-        input=f"""
-You are an AI assistant for a personal knowledge management system.
-
-Analyze the following saved content.
-
-Content:
-{content}
-
-Provide:
-1. A concise summary
-2. The main category
-3. A subcategory
-4. Five relevant tags
-5. Three key points
-"""
+        input=[
+            {
+                "role": "system",
+                "content": (
+                    "You are an AI assistant for a personal "
+                    "knowledge management system. "
+                    "Analyze saved content and classify it accurately."
+                ),
+            },
+            {
+                "role": "user",
+                "content": content,
+            },
+        ],
+        text_format=ContentAnalysis,
     )
 
-    return response.output_text
+    return response.output_parsed

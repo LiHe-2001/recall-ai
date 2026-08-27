@@ -1,3 +1,4 @@
+from app.models.content import SavedItem
 from app.services.llm import summarize_content
 
 
@@ -7,9 +8,19 @@ def main():
     that allows computers to learn patterns from data.
     """
 
-    result = summarize_content(content)
+    analysis = summarize_content(content)
 
-    print(result)
+    saved_item = SavedItem(
+        platform="youtube",
+        content_type="video",
+        title="Introduction to Machine Learning",
+        url="https://example.com/video",
+        author="Example Creator",
+        raw_content=content,
+        analysis=analysis,
+    )
+
+    print(saved_item.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":
